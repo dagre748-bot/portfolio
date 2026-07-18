@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #ec4899;
+  --color-accent: #8b5cf6;
+  --color-background: #030712;
+  --color-foreground: #f9fafb;
+  --color-muted: #94a3b8;
+  --color-card-bg: rgba(30, 41, 59, 0.5);
+  --color-border: rgba(255, 255, 255, 0.1);
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary); }
+  to { box-shadow: 0 0 20px var(--color-primary), 0 0 30px var(--color-primary); }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  :root.light {
+    color-scheme: light;
+    --color-background: #ffffff;
+    --color-foreground: #030712;
+    --color-muted: #64748b;
+    --color-card-bg: rgba(241, 245, 249, 0.5);
+    --color-border: rgba(0, 0, 0, 0.05);
+  }
+  
+  :root.light .text-white:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, .bg-primary, .bg-secondary, .bg-accent, button, .btn-secondary, .badge *, .keep-white, .keep-white *),
+  :root.light h1.text-white:not(.keep-white *),
+  :root.light h2.text-white:not(.keep-white *),
+  :root.light h3.text-white:not(.keep-white *),
+  :root.light h4.text-white:not(.keep-white *),
+  :root.light h5.text-white:not(.keep-white *),
+  :root.light h6.text-white:not(.keep-white *) {
+    color: var(--color-foreground) !important;
+  }
+  
+  :root.light .text-white\/95:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, button, .keep-white, .keep-white *) {
+    color: rgba(3, 7, 18, 0.95) !important;
+  }
+  
+  :root.light .text-white\/80:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, button, .keep-white, .keep-white *) {
+    color: rgba(3, 7, 18, 0.8) !important;
+  }
+  
+  :root.light .text-white\/40:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, button, .keep-white, .keep-white *) {
+    color: rgba(3, 7, 18, 0.4) !important;
+  }
+  
+  :root.light .text-white\/30:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, button, .keep-white, .keep-white *) {
+    color: rgba(3, 7, 18, 0.3) !important;
+  }
+  
+  :root.light .text-white\/20:not(.btn-primary, .btn-primary *, .bg-gradient-to-br *, .bg-gradient-to-r *, .bg-gradient-to-tr *, button, .keep-white, .keep-white *) {
+    color: rgba(3, 7, 18, 0.2) !important;
+  }
+
+  :root.light .keep-white .text-muted {
+    color: #94a3b8 !important;
+  }
+  
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 transition-colors duration-500;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight underline-offset-4 transition-all;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+  
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-2xl p-6 transition-all duration-300 hover:border-primary/30 hover:bg-white/10;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+  
+  .btn-primary {
+    @apply relative overflow-hidden rounded-full px-6 py-3 font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-primary text-white hover:bg-primary/80 hover:scale-105 active:scale-95 shadow-lg shadow-indigo-500/20;
+  }
+  
+  .btn-secondary {
+    @apply relative overflow-hidden rounded-full px-6 py-3 font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl hover:bg-white/10 hover:scale-105 active:scale-95;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full border-2 border-background hover:bg-slate-700;
+}
+
+/* Cursor Glow Effect */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  mix-blend-mode: screen;
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "degree": "Bachelor of Computer Applications (BCA)",
+    "institution": "JSPM University",
+    "period": "2023-2026",
+    "score": "Pursuing",
+    "icon": "GraduationCap",
+    "position": 0
+  },
+  {
+    "degree": "Higher Secondary (12th)",
+    "institution": "High School",
+    "period": "2021-2023",
+    "score": "64%",
+    "icon": "BookOpen",
+    "position": 1
+  },
+  {
+    "degree": "Secondary School (10th)",
+    "institution": "School",
+    "period": "2019-2021",
+    "score": "95%",
+    "icon": "Award",
+    "position": 2
+  }
+]
